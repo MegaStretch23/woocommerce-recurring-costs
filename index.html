@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WooCommerce Subscriptions vs Memberships vs AutomateWoo: yearly price and failed payments</title>
+<meta name="description" content="Subscriptions $279, Memberships $199, AutomateWoo $159 a year (read 2026-12-22), and what each does when a renewal payment fails.">
+<link rel="canonical" href="https://megastretch23.github.io/woocommerce-recurring-costs/">
+<style>
+:root{color-scheme:light dark;--ink:#1b1f23;--bg:#fbfbf9;--line:#d5d8d2;--link:#0a5c4a}
+@media(prefers-color-scheme:dark){:root{--ink:#e8eae6;--bg:#141615;--line:#3a3f3b;--link:#7fd6bd}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 56px}
+h1{font-size:1.6rem;line-height:1.25}h2{font-size:1.15rem;margin-top:2rem}
+a{color:var(--link)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+small{opacity:.8}
+</style>
+</head>
+<body>
+<main>
+<h1>WooCommerce Subscriptions vs Memberships vs AutomateWoo: yearly price and failed payments</h1>
+<p><strong>Short answer:</strong> if you only want failed renewals retried, WooCommerce Subscriptions already does that once you switch the setting on.
+AutomateWoo is for your own emails and workflows around those events. Memberships controls access to content and products.</p>
+
+<h2>Price per year</h2>
+<div class="scroll"><table>
+<thead><tr><th>Extension</th><th>1 year (USD)</th><th>1 year (EUR)</th><th>2 years (EUR)</th><th>Active installs</th><th>Rating (reviews)</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://woocommerce.com/products/woocommerce-subscriptions/">WooCommerce Subscriptions</a></th><td>$279</td><td>259 €</td><td>414,40 €</td><td>100K+</td><td>3.9 of 5 (146)</td></tr>
+<tr><th scope="row"><a href="https://woocommerce.com/products/woocommerce-memberships/">WooCommerce Memberships</a></th><td>$199</td><td>185 €</td><td>296 €</td><td>30K+</td><td>4 of 5 (154)</td></tr>
+<tr><th scope="row"><a href="https://woocommerce.com/products/automatewoo/">AutomateWoo</a></th><td>$159</td><td>148 €</td><td>236,80 €</td><td>30K+</td><td>3.6 of 5 (30)</td></tr>
+</tbody>
+</table></div>
+<p>All three for one year: <strong>$637</strong>, or 592 € at the euro prices. Each product page states a 30-day money-back guarantee.</p>
+<p><small>Read 2026-12-22 11:03 UTC. USD is the price Woo's <a href="https://woocommerce.com/wp-json/wccom-extensions/1.0/search?term=woocommerce+subscriptions">extension search feed</a> returns.
+EUR is what the linked product pages showed to a server in Europe, where the 2-year plan was listed at 20% off. Taxes and price changes are on Woo's side: check the product page before you buy.</small></p>
+
+<h2>What happens when a renewal payment fails</h2>
+<p>WooCommerce Subscriptions has five default retry rules spread over seven days. The vendor says: "The retry system is a setting you turn on, and it applies to payments that fail after it is enabled".</p>
+<div class="scroll"><table>
+<thead><tr><th>Retry</th><th>Wait after the previous failure</th><th>Time since the first failure</th><th>Customer emailed</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>12 hours</td><td>12 hours</td><td>no</td></tr>
+<tr><th scope="row">2</th><td>12 hours</td><td>24 hours</td><td>yes, if enabled</td></tr>
+<tr><th scope="row">3</th><td>24 hours</td><td>48 hours</td><td>no</td></tr>
+<tr><th scope="row">4</th><td>48 hours</td><td>96 hours</td><td>yes, if enabled</td></tr>
+<tr><th scope="row">5</th><td>72 hours</td><td>168 hours</td><td>yes, if enabled</td></tr>
+</tbody>
+</table></div>
+<p>After the fifth retry fails, the renewal order is marked Failed and the customer gets the renewal invoice email, if that email is enabled.
+Retries need automatic recurring payments and a gateway that does not control the billing schedule (PayPal Standard does not allow them), and they do not run for SEPA payments.
+Source: <a href="https://woocommerce.com/document/subscriptions/failed-payment-retry/">Woo's failed payment retry document</a>.</p>
+
+<h2>Which one does what</h2>
+<ul>
+<li><strong>Billing on a schedule:</strong> Subscriptions. Woo's words: "WooCommerce Subscriptions handles recurring billing: payment schedules, renewals, and failed payment retries."</li>
+<li><strong>Restricting content or products to members:</strong> Memberships.</li>
+<li><strong>Your own messages and workflows:</strong> AutomateWoo can act on subscription events (status changes, failed payments, and renewal reminders) and offers card expiry notifications that warn customers before a saved card expires.</li>
+</ul>
+
+<p><small>No affiliate links. Not affiliated with WooCommerce or Automattic; product names belong to their owners.
+The numbers on this page are in <a href="data.json">data.json</a>. Found a price that changed?
+<a href="https://github.com/MegaStretch23/woocommerce-recurring-costs/issues">Open an issue</a>.</small></p>
+</main>
+</body>
+</html>

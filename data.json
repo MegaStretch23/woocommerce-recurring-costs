@@ -1,0 +1,47 @@
+{
+  "read": "2026-12-22 11:03 UTC",
+  "products": [
+    {
+      "name": "WooCommerce Subscriptions",
+      "slug": "woocommerce-subscriptions",
+      "url": "https://woocommerce.com/products/woocommerce-subscriptions/",
+      "usd_1y": 279,
+      "eur_1y": "259",
+      "eur_2y": "414,40",
+      "rating": "3.9",
+      "reviews": 146,
+      "installs": "100K+"
+    },
+    {
+      "name": "WooCommerce Memberships",
+      "slug": "woocommerce-memberships",
+      "url": "https://woocommerce.com/products/woocommerce-memberships/",
+      "usd_1y": 199,
+      "eur_1y": "185",
+      "eur_2y": "296",
+      "rating": "4",
+      "reviews": 154,
+      "installs": "30K+"
+    },
+    {
+      "name": "AutomateWoo",
+      "slug": "automatewoo",
+      "url": "https://woocommerce.com/products/automatewoo/",
+      "usd_1y": 159,
+      "eur_1y": "148",
+      "eur_2y": "236,80",
+      "rating": "3.6",
+      "reviews": 30,
+      "installs": "30K+"
+    }
+  ],
+  "retry_hours": [
+    12,
+    12,
+    24,
+    48,
+    72
+  ],
+  "retry_doc": "https://woocommerce.com/document/subscriptions/failed-payment-retry/",
+  "usd_source": "https://woocommerce.com/wp-json/wccom-extensions/1.0/search"
+}
